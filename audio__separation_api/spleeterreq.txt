@@ -1,0 +1,5 @@
+spleeter==2.3.2
+tensorflow-cpu==2.13.0
+psutil>=5.9.5
+numpy>=1.24.0,<1.27
+ffmpeg-python>=0.2.0

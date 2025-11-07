@@ -1,0 +1,10 @@
+__pycache__/
+web/
+uploads/
+tmp_pretrained/
+spleetervenv/
+speechreq/
+speech_outputs/
+pretrained_models/
+music_outputs/
+audio_cache/

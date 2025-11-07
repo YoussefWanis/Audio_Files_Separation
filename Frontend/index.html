@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Separation Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Audio Separation Tool</h1>
+            <p>Separate music into stems or speech into different sources</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".wav,.mp3,.flac,.ogg" hidden>
+                        <div class="upload-content">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <h3>Drop your audio file here or click to browse</h3>
+                            <p>Supported formats: WAV, MP3, FLAC, OGG, M4A, AAC (Max 100MB)</p>
+                        </div>
+                    </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <div class="form-group">
+                    <label for="separationType">Separation Type:</label>
+                    <select id="separationType">
+                        <option value="music">Music Separation</option>
+                        <option value="speech">Speech Separation</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="stemsGroup">
+                    <label for="stems">Number of Stems:</label>
+                    <select id="stems">
+                        <option value="2">2 Stems (Vocals/Accompaniment)</option>
+                        <option value="4">4 Stems (Vocals/Drums/Bass/Other)</option>
+                        <option value="5" selected>5 Stems (Vocals/Drums/Bass/Piano/Other)</option>
+                    </select>
+                </div>
+
+                <button id="processBtn" class="process-btn" disabled>Process Audio</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Separation Results</h2>
+                <div id="resultsContainer"></div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your audio file... This may take a few minutes.</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
